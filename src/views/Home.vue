@@ -61,6 +61,15 @@ const stack = [
   { cls: 'b1', img: 'book-5.webp', book: items.books[1] },
 ]
 
+// Touch screens have no hover: the first tap shows a cover's description, a second tap opens the Books page.
+const tapped = ref(null)
+const tapBook = (e, cls) => {
+  if (tapped.value === cls || !window.matchMedia('(hover: none)').matches) return
+  e.preventDefault() // stops the surrounding link
+  e.currentTarget.focus() // :focus-within reveals the caption
+  tapped.value = cls
+}
+
 const ticker = [...items.articles, ...items.videos.slice(0, 2)].map((i) => i.title)
 </script>
 
@@ -150,7 +159,7 @@ const ticker = [...items.articles, ...items.videos.slice(0, 2)].map((i) => i.tit
           <img :src="asset('arrow-right-red.svg')" alt="" width="24" height="24" />
         </div>
         <div class="ld-books-stack">
-          <div v-for="b in stack" :key="b.cls" class="bk" :class="b.cls" tabindex="0">
+          <div v-for="b in stack" :key="b.cls" class="bk" :class="b.cls" tabindex="0" @click="tapBook($event, b.cls)" @blur="tapped = null">
             <img :src="asset(b.img)" :alt="b.book.title" />
             <div class="bk-info" lang="bn">
               <h3>{{ b.book.title }}</h3>
@@ -169,7 +178,7 @@ const ticker = [...items.articles, ...items.videos.slice(0, 2)].map((i) => i.tit
         <div class="ld-social">
           <template v-for="(s, i) in socials" :key="s.name">
             <img v-if="i" :src="asset('star.svg')" alt="" width="12" height="12" />
-            <a href="#" :aria-label="s.name"><img :src="asset(s.icon)" alt="" :width="s.w" height="24" :class="{ flip: s.flip }" /></a>
+            <a :href="s.href" :aria-label="s.name"><img :src="asset(s.icon)" alt="" :width="s.w" height="24" :class="{ flip: s.flip }" /></a>
           </template>
         </div>
         <a href="#" class="ld-foot-link">{{ t('privacy') }}</a>

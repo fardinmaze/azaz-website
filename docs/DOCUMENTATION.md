@@ -45,7 +45,7 @@ All text turns italic on hover **except** the language toggle, the "Mohammad Aza
 | --- | --- |
 | **≥ 900px (desktop)** | The 1440×1080 design is scaled uniformly (JS in `Home.vue`) to fit the viewport height with no scrolling. Extra width is given to the fr-based columns so the page runs edge to edge; media (video, book covers, publication images, icons) keep their design size. The page is locked from scrolling only on `/` (`html.ld-noscroll`). |
 | **600–899px (tablet)** | Scrolling page. Cover beside headline and bio, four-column themes row, Publications and Books side by side, Talks full width. |
-| **< 600px (phone)** | Scrolling single column. Swipeable nav row with pinned language toggle, search, cover, headline, bio, two-column themes, horizontal Publications ticker, full-width Books and video, stacked footer. Tapping a book cover shows its description. |
+| **< 600px (phone)** | Scrolling single column. Swipeable nav row with pinned language toggle, search, cover, headline, bio, two-column themes, horizontal Publications ticker, full-width Books and video, stacked footer. On touch screens the first tap on a book cover shows its description and a second tap opens Books. |
 
 ### Figma assets
 Exported to `src/assets/design/`. Photos were converted to WebP (about 15 MB → 0.9 MB). The talks video is the only large file (3.4 MB).
@@ -68,7 +68,7 @@ Restyled to share the landing page's visual language (no separate Figma exists f
 - **"Liberations War"** is a typo in the Figma file; the site uses "Liberation War".
 - **Cover photo on touch screens** stays black and white (no hover). Could be switched to colour on touch.
 - **Inner pages** were restyled from the landing design without their own Figma frames; check them against any later designs. Tablet and phone layouts for them are untested in a rendered browser.
-- **SEO / hosting:** per-route titles, Open Graph tags, a favicon and an SPA rewrite rule (for example `vercel.json`) are still to do.
+- **SEO / hosting:** per-route titles, Open Graph tags and a favicon are still to do (the SPA rewrite is in `vercel.json`).
 - The `build-items.mjs` fragility described in section 3.
 - **Not yet tested:** the phone and tablet layouts were built but not verified in a rendered browser; desktop was tested at 1920×951 only.
 
